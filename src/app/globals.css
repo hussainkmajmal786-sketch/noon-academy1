@@ -1,0 +1,413 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fbfaf5; /* warm ivory for a classic, premium feel */
+  --foreground: #14241c;
+  --brand-glow: rgba(16, 185, 129, 0.25);
+  --gold-glow: rgba(201, 162, 39, 0.2);
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.2);
+  color: #064e3b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Accessibility: honor reduced-motion — neutralize animations & transitions,
+   and disable the floating/parallax decorative motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-float,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Design-system component classes ────────────────────────── */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Primary button — deep emerald, refined, gold-edged on hover */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg
+           bg-brand-800 px-6 py-3 text-sm font-medium tracking-wide text-white
+           ring-1 ring-inset ring-white/10
+           shadow-[0_6px_20px_-8px_rgba(6,78,59,0.5)]
+           transition-all duration-500 ease-out
+           hover:bg-brand-900 hover:shadow-[0_10px_28px_-8px_rgba(6,78,59,0.55)]
+           active:scale-[0.98]
+           disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  /* Gold button — for prestige CTAs */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg
+           bg-gradient-to-b from-gold-400 to-gold-500
+           px-6 py-3 text-sm font-semibold tracking-wide text-brand-950
+           shadow-[0_6px_20px_-8px_rgba(184,134,11,0.5)]
+           transition-all duration-500 ease-out
+           hover:brightness-[1.05] hover:shadow-[0_10px_28px_-8px_rgba(184,134,11,0.55)]
+           active:scale-[0.98];
+  }
+
+  /* Ghost button — hairline, elegant */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg
+           border border-brand-200 bg-transparent
+           px-6 py-3 text-sm font-medium tracking-wide text-brand-800
+           transition-all duration-500 ease-out
+           hover:border-gold-400 hover:text-brand-900;
+  }
+
+  /* Card — refined, classic, hairline border */
+  .card {
+    @apply rounded-xl border border-brand-100
+           bg-white
+           p-6 shadow-[0_1px_2px_rgba(6,78,59,0.04),0_12px_32px_-16px_rgba(6,78,59,0.1)]
+           transition-all duration-500 ease-out;
+  }
+  .card:hover {
+    @apply border-gold-200 shadow-[0_2px_4px_rgba(6,78,59,0.05),0_20px_44px_-18px_rgba(6,78,59,0.16)];
+  }
+
+  /* Solid card for dashboard (less transparency) */
+  .card-solid {
+    @apply rounded-2xl border border-brand-100/80
+           bg-white p-5
+           shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_16px_-6px_rgba(6,78,59,0.08)]
+           transition-all duration-300;
+  }
+
+  /* ── Glassmorphism (frosted glass) ─────────────────────── */
+  .glass {
+    @apply rounded-3xl border border-white/40
+           bg-white/55 backdrop-blur-2xl
+           shadow-[0_8px_32px_-12px_rgba(6,78,59,0.18),inset_0_1px_0_rgba(255,255,255,0.6)]
+           transition-all duration-500 ease-out;
+  }
+  .glass:hover {
+    @apply border-white/60 bg-white/65
+           shadow-[0_16px_48px_-16px_rgba(6,78,59,0.26),inset_0_1px_0_rgba(255,255,255,0.7)];
+  }
+  /* dark glass on emerald/navy surfaces */
+  .glass-dark {
+    @apply rounded-3xl border border-white/10
+           bg-white/5 backdrop-blur-2xl
+           shadow-[0_8px_32px_-12px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)]
+           transition-all duration-500 ease-out;
+  }
+  /* gold-tinted glass for prestige tiles */
+  .glass-gold {
+    @apply rounded-3xl border border-gold-200/50
+           bg-gradient-to-br from-gold-50/70 to-white/40 backdrop-blur-2xl
+           shadow-[0_8px_32px_-12px_rgba(184,134,11,0.2),inset_0_1px_0_rgba(255,255,255,0.6)];
+  }
+
+  /* ── Bento grid ────────────────────────────────────────── */
+  .bento {
+    @apply grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4;
+    grid-auto-rows: minmax(0, auto);
+  }
+  .bento-2x2 { @apply col-span-2 row-span-2; }
+  .bento-2x1 { @apply col-span-2; }
+  .bento-1x1 { @apply col-span-1; }
+
+  /* Glow card variant */
+  .card-glow {
+    @apply card relative overflow-hidden;
+  }
+  .card-glow::before {
+    content: "";
+    @apply absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-500;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(212, 175, 55, 0.1));
+  }
+  .card-glow:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full rounded-xl border border-brand-200/60
+           bg-white/80 backdrop-blur-sm
+           px-4 py-2.5 text-sm
+           outline-none transition-all duration-300
+           placeholder:text-gray-400
+           focus:border-brand-400 focus:ring-4 focus:ring-brand-100/50
+           focus:bg-white;
+  }
+
+  /* Badge chip — refined gold-tinted */
+  .badge-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full
+           bg-gold-50
+           px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-600
+           border border-gold-200/70;
+  }
+
+  /* Eyebrow — uppercase letter-spaced label above headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold
+           uppercase tracking-[0.22em] text-gold-600;
+  }
+  .eyebrow::before,
+  .eyebrow.eyebrow-center::after {
+    content: "";
+    @apply inline-block h-px w-8 bg-gradient-to-r from-gold-400/70 to-transparent;
+  }
+  .eyebrow.eyebrow-center::after {
+    @apply bg-gradient-to-l from-gold-400/70 to-transparent;
+  }
+
+  /* Gold hairline divider */
+  .rule-gold {
+    @apply mx-auto h-px w-24 bg-gradient-to-r from-transparent via-gold-400 to-transparent;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent
+           bg-gradient-to-r from-brand-700 via-brand-500 to-emerald-400;
+  }
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent
+           bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500;
+  }
+  /* Elegant italic serif accent for inline emphasis in headings */
+  .accent-serif {
+    @apply font-serif font-medium italic;
+  }
+
+  /* Section heading — classic serif, elegant weight */
+  .section-heading {
+    @apply font-display text-[2rem] font-semibold leading-tight tracking-tight text-brand-900 sm:text-[2.6rem];
+  }
+  .section-subheading {
+    @apply mt-4 font-serif text-xl leading-relaxed text-gray-600 max-w-2xl;
+  }
+}
+
+/* ── Decorative backgrounds ─────────────────────────────────── */
+
+/* Islamic geometric dot pattern */
+.pattern-bg {
+  background-color: #f6fdf9;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(5, 150, 105, 0.06) 1px, transparent 0),
+    radial-gradient(circle at 13px 13px, rgba(5, 150, 105, 0.03) 1px, transparent 0);
+  background-size: 24px 24px, 24px 24px;
+}
+
+/* Deep, classic emerald hero with subtle gold vignette */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% -10%, #0a5e46 0%, transparent 60%),
+    linear-gradient(160deg, #043d2e 0%, #064e3b 45%, #053c2d 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 45% at 18% 82%, rgba(201, 162, 39, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 85% 15%, rgba(201, 162, 39, 0.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+/* hairline gold frame inside hero panels */
+.gold-frame {
+  position: relative;
+}
+.gold-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  pointer-events: none;
+}
+
+/* Mesh gradient for dashboard */
+.mesh-gradient {
+  background:
+    radial-gradient(ellipse at 10% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 10%, rgba(212, 175, 55, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(236, 253, 245, 0.5) 0%, transparent 70%),
+    #f8fdfb;
+}
+
+/* Spiritual ambient background for glass dashboards — soft emerald/gold/navy
+   mesh over cream, with a faint Islamic geometric overlay. */
+.aurora-bg {
+  position: relative;
+  background:
+    radial-gradient(ellipse 50% 40% at 12% 8%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 12%, rgba(201, 162, 39, 0.1), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 95%, rgba(21, 44, 66, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 90%, rgba(16, 185, 129, 0.06), transparent 60%),
+    #fbfaf5;
+}
+.aurora-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23059669' stroke-width='0.4' opacity='0.12'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 14L66 40L40 66L14 40Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Eight-point Islamic star — decorative accent (use as a positioned overlay) */
+.star-overlay {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.8'%3E%3Cpath d='M60 5 L74 31 L103 31 L82 52 L92 80 L60 64 L28 80 L38 52 L17 31 L46 31 Z'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* Section accent gradient */
+.section-gradient {
+  background: linear-gradient(180deg, rgba(236, 253, 245, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* ── Floating decorative orbs ───────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+.orb-emerald {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.3), transparent 70%);
+}
+.orb-gold {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent 70%);
+}
+.orb-teal {
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.2), transparent 70%);
+}
+
+/* ── Geometric pattern overlay (Islamic-inspired) ───────────── */
+.geo-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23059669' stroke-width='0.5'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='%23059669' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* ── Keyframe animations ────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(1deg); }
+  66% { transform: translateY(6px) rotate(-1deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  50% { box-shadow: 0 0 20px 4px rgba(16, 185, 129, 0.15); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Utility classes for animations */
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+  background-size: 200% 100%;
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+.animate-slide-up { animation: slide-up 0.6s ease-out forwards; }
+.animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+.animate-bounce-subtle { animation: bounce-subtle 2s ease-in-out infinite; }
+.animate-gradient-shift {
+  animation: gradient-shift 4s ease-in-out infinite;
+  background-size: 200% 200%;
+}
+
+/* Staggered entrance delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* ── Scrollbar styling ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(5, 150, 105, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(5, 150, 105, 0.35);
+}
